@@ -1,0 +1,110 @@
+.disclosure {
+  border-bottom: 1px solid var(--line);
+  interpolate-size: allow-keywords;
+}
+
+.disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure summary :is(h2, h3) {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 550;
+  letter-spacing: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.disclosure summary:hover :is(h2, h3) {
+  color: var(--brand);
+}
+
+.disclosure summary svg {
+  flex: none;
+  color: var(--brand);
+  transition: rotate 0.35s var(--ease-out);
+}
+
+.disclosure[open] summary svg {
+  rotate: 135deg;
+}
+
+.disclosure::details-content {
+  overflow: clip;
+  height: 0;
+  opacity: 0;
+  transition:
+    height 0.35s var(--ease-out),
+    opacity 0.25s,
+    content-visibility 0.35s allow-discrete;
+}
+
+.disclosure[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+.content {
+  max-width: 62ch;
+  padding-bottom: 1.4rem;
+  color: var(--ink-soft);
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content > :last-child {
+  margin-bottom: 0;
+}
+
+.dated {
+  --date-width: 11rem;
+}
+
+.dated summary {
+  display: grid;
+  grid-template-columns: var(--date-width) minmax(0, 1fr) auto;
+  gap: 0;
+}
+
+.dated summary :is(h2, h3) {
+  padding-right: 1.5rem;
+}
+
+.dated time {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.dated .content {
+  margin-left: var(--date-width);
+}
+
+@media (max-width: 700px) {
+  .dated {
+    --date-width: 0;
+  }
+
+  .dated summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dated time {
+    grid-column: 1 / -1;
+    font-size: 0.9375rem;
+  }
+}

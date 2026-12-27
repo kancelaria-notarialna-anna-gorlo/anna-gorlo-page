@@ -1,0 +1,358 @@
+:root {
+  color-scheme: light;
+
+  /* The colors of the logo */
+  --navy: #16294d;
+  --navy-deep: #0c1a35;
+  --brass: #a07c45;
+  --brass-light: #d9bf94;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #e9edf3;
+  --ink: #1d2740;
+  --ink-soft: #525c6e;
+  --line: #cbd2dd;
+  --line-strong: #a3aec1;
+  --line-field: #7282a0;
+  --brand: var(--navy);
+  --button: var(--navy);
+  --button-hover: var(--navy-deep);
+  --on-button: #ffffff;
+  --highlight: #f0e4cf;
+  --focus: var(--brass);
+  --shadow-lg: 0 2px 6px rgb(29 39 64 / 0.05), 0 22px 50px -18px rgb(29 39 64 / 0.38);
+
+  /* Navy sections look the same in both themes. */
+  --panel-ink-soft: #c9d3e6;
+
+  --font-display: 'Brygada 1918 Variable', Georgia, serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --radius: 3px;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --content: 76rem;
+  --section: clamp(4rem, 9vw, 7.5rem);
+  --header-height: 5.5rem;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* index.html and src/lib/theme.ts set the attribute from the system setting or the visitor's choice. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b1220;
+  --surface: #131d31;
+  --tint: #111a2c;
+  --ink: #eef1f7;
+  --ink-soft: #a8b3c7;
+  --line: #26324a;
+  --line-strong: #44536f;
+  --line-field: #6d7d9a;
+  --brand: var(--brass-light);
+  --button: var(--brass-light);
+  --button-hover: #ead6b3;
+  --on-button: var(--navy-deep);
+  --highlight: #3a3222;
+  --focus: var(--brass-light);
+  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.8);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 4.625rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Long web addresses must not make a phone scroll sideways. */
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Splits the lines evenly, so no short leftover ends up on the last one. */
+.lead,
+.entry-summary {
+  text-wrap: balance;
+}
+
+a {
+  color: var(--brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Sections bring their own space, the other pages need some above the footer. */
+main:not(:has(> .section:last-child)) {
+  padding-bottom: var(--section);
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.lead {
+  max-width: 54ch;
+  color: var(--ink-soft);
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.125rem;
+  padding: 0.6rem 1.4rem;
+  border: 1.5px solid var(--button);
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--on-button);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.button:hover {
+  border-color: var(--button-hover);
+  background: var(--button-hover);
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--button);
+}
+
+.button.quiet:hover {
+  border-color: var(--button);
+  background: var(--button);
+  color: var(--on-button);
+}
+
+/* Navy sections: white buttons, brass focus outline. */
+.on-navy {
+  --button: #ffffff;
+  --button-hover: #e9edf3;
+  --on-button: var(--navy);
+  --focus: var(--brass-light);
+
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.missing {
+  padding: 0.05em 0.45em;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.checklist {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.checklist li::before {
+  position: absolute;
+  top: 0.42em;
+  left: 0.2rem;
+  width: 0.8rem;
+  height: 0.4rem;
+  border: solid var(--brand);
+  border-width: 0 0 1.75px 1.75px;
+  content: '';
+  rotate: -45deg;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--on-button);
+  translate: 0 -200%;
+}
+
+.skip-link:focus {
+  translate: 0;
+}
+
+/* Page changes */
+::view-transition-old(root) {
+  animation: page-out 0.16s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.38s 0.1s var(--ease-out) both;
+}
+
+::view-transition-group(nav-indicator) {
+  animation-duration: 0.38s;
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* Theme changes: the new theme spreads from the switch over the whole page. */
+:root[data-theme-change] * {
+  transition: none !important;
+  view-transition-name: none !important;
+}
+
+:root[data-theme-change]::view-transition-old(root) {
+  animation: none;
+}
+
+:root[data-theme-change]::view-transition-new(root) {
+  animation: theme-spread 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes theme-spread {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pages with a side index and expandable entries */
+.with-side-nav {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 2.5rem clamp(2.5rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.entry-group + .entry-group {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.entry-summary {
+  margin: 0.75rem 0 1.25rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .with-side-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

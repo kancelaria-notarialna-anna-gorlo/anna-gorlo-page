@@ -1,0 +1,22 @@
+.seal {
+  --seal-ground: var(--navy);
+  --seal-drawing: #fff;
+
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+}
+
+.inverted {
+  --seal-ground: #fff;
+  --seal-drawing: var(--navy);
+}
+
+.ground {
+  fill: var(--seal-ground);
+}
+
+.drawing {
+  color: var(--seal-drawing);
+  fill: currentColor;
+}

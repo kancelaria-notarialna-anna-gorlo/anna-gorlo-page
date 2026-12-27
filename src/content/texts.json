@@ -1,0 +1,29 @@
+{
+  "home": {
+    "lead": "Notariusz zadba o to, by umowy i inne Państwa decyzje majątkowe były bezpieczne i zgodne z prawem.",
+    "aboutLead": "Notariusz jest osobą zaufania publicznego. Dba o to, by czynność była zgodna z prawem, a każda ze stron rozumiała jej skutki.",
+    "about": "Udzielimy pomocy i wsparcia w załatwieniu formalności, zadbamy o poufność i bezpieczeństwo transakcji.",
+    "steps": [
+      {
+        "title": "Kontakt z kancelarią",
+        "text": "Prosimy zadzwonić lub napisać i krótko opisać sprawę. Wskażemy niezbędne dokumenty i ustalimy dogodny termin."
+      },
+      {
+        "title": "Zebranie dokumentów",
+        "text": "Lista zależy od rodzaju czynności. Skany lub kopie warto dostarczyć wcześniej w bezpieczny sposób, aby projekt aktu był gotowy na czas."
+      },
+      {
+        "title": "Podpisanie aktu",
+        "text": "Notariusz odczyta akt, wyjaśni jego treść i skutki oraz odpowie na Państwa pytania."
+      }
+    ],
+    "reminder": "Prosimy pamiętać o dokumencie tożsamości. Jeżeli numer PESEL jest zastrzeżony, przed wizytą należy cofnąć zastrzeżenie."
+  },
+  "contact": {
+    "lead": "Termin wizyty najlepiej ustalić wcześniej, telefonicznie lub e-mailem.",
+    "directions": "Kancelaria mieści się przy ulicy Nadjeziornej 23, w lokalu B1."
+  },
+  "servicesLead": "Najczęstsze sprawy załatwiane w kancelarii. Jeżeli jakiejś brakuje na liście, prosimy o kontakt.",
+  "documentsLead": "Co przygotować przed wizytą i z czego składa się koszt. Listy są orientacyjne, ostateczną potwierdza kancelaria.",
+  "newsLead": "Bieżące informacje i ogłoszenia kancelarii."
+}

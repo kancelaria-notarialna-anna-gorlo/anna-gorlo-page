@@ -1,0 +1,9 @@
+.pageHeader {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  background: var(--tint);
+}
+
+.pageHeader p {
+  margin: 1rem 0 0;
+}

@@ -1,0 +1,89 @@
+.always {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding-left: clamp(2.75rem, 5vw, 3.75rem);
+  background: var(--tint);
+}
+
+/* The cord that a notarial deed is sewn together with. */
+.always::before {
+  position: absolute;
+  inset: 2rem auto 2rem clamp(1.1rem, 2vw, 1.6rem);
+  width: 3px;
+  background: repeating-linear-gradient(var(--brand) 0 34px, transparent 34px 46px);
+  content: '';
+}
+
+.always h2 {
+  margin-bottom: 1.25rem;
+}
+
+.subheading {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.costs {
+  margin: 0;
+}
+
+.costs div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.costs dt {
+  font-weight: 550;
+}
+
+.costs dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.ask {
+  margin: 2rem 0 0;
+  font-weight: 500;
+}
+
+.fees {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fees th,
+.fees td {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+}
+
+.fees th:last-child,
+.fees td {
+  padding-left: 1rem;
+  text-align: right;
+}
+
+.fees td span {
+  display: block;
+  text-wrap: balance;
+}
+
+.fees td span + span {
+  margin-top: 0.35rem;
+}
+
+.fees thead th {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 640px) {
+  .costs div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

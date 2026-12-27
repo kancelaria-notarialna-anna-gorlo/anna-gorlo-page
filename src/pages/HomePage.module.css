@@ -1,0 +1,345 @@
+/* The navy column starts where the page content starts and the photo fills the rest of the screen. */
+.hero {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  height: clamp(35rem, calc(100svh - var(--header-height) - 9rem), 57.5rem);
+}
+
+.column {
+  --edge: max(var(--gutter), calc((100cqi - var(--content)) / 2));
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  width: calc(var(--edge) + clamp(24rem, 32cqi, 29.5rem));
+  padding: 2.5rem 5.25rem 3.5rem var(--edge);
+}
+
+.column h1 {
+  font-size: clamp(2.3rem, 1.2rem + 2.2cqi, 3.3rem);
+  letter-spacing: -0.015em;
+}
+
+.notary {
+  margin: 0.6rem 0 0;
+  color: var(--brass-light);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.lead {
+  margin: 1.1rem 0 0;
+  color: var(--panel-ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.column .actions {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Lies on the edge of the photo. The white disc keeps the seal readable on both sides. */
+.seal {
+  position: absolute;
+  right: -5rem;
+  bottom: 2.75rem;
+  width: 12rem;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.photo {
+  flex: 1;
+  min-width: 0;
+}
+
+.photo img {
+  /* Which part of a tall photo stays visible. */
+  object-position: 50% 58%;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin: 0;
+  padding-top: 2.25rem;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.facts a {
+  color: inherit;
+}
+
+.facts a:hover {
+  color: var(--ink);
+}
+
+.servicesHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  gap: 1.25rem 2rem;
+  align-items: end;
+}
+
+.services {
+  margin: 2.25rem 0 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.services a {
+  display: grid;
+  grid-template-columns: minmax(16rem, 5fr) 7fr auto;
+  gap: 0.5rem 2.5rem;
+  align-items: baseline;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.services h3 {
+  font-size: 1.5rem;
+}
+
+.services p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.services svg {
+  align-self: center;
+  color: var(--brand);
+  transition: translate 0.3s var(--ease-out);
+}
+
+.services a:hover h3 {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.services a:hover svg {
+  translate: 0.4rem 0;
+}
+
+.visit {
+  background: var(--tint);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 3rem;
+  margin: 2.75rem 0 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: block;
+  margin-bottom: 0.875rem;
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 500;
+  line-height: 1;
+  content: counter(step);
+}
+
+.steps h3 {
+  font-size: 1.4rem;
+}
+
+.steps p {
+  margin: 0.6rem 0 0;
+}
+
+.reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.reminder p {
+  max-width: 62ch;
+  margin: 0;
+  font-weight: 500;
+}
+
+.about[data-photo] {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem clamp(2.5rem, 7vw, 6.5rem);
+  align-items: center;
+}
+
+.aboutPhoto {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.about p {
+  max-width: 64ch;
+  margin: 1.1rem 0 0;
+  color: var(--ink-soft);
+}
+
+.about .aboutLead {
+  margin-top: 1.6rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.people {
+  margin: 2.5rem 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+.people div {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.people dt {
+  color: var(--ink-soft);
+}
+
+.people dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3rem clamp(2.5rem, 8vw, 8rem);
+  align-items: center;
+}
+
+.contactSeal {
+  width: clamp(13rem, 26vw, 22rem);
+}
+
+.address {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    display: block;
+    height: auto;
+  }
+
+  .photo {
+    height: 56svh;
+    min-height: 20rem;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .column {
+    width: auto;
+    padding: 0 var(--gutter) 2.25rem;
+  }
+
+  .seal {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: -1;
+    width: 9.25rem;
+    margin: -4.625rem 0 1.25rem;
+  }
+
+  .column .actions {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .servicesHeader,
+  .steps,
+  .about[data-photo],
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .services p {
+    grid-row: 2;
+  }
+
+  .services svg {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+
+  .aboutPhoto {
+    max-width: 26rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions > * {
+    width: 100%;
+  }
+}
