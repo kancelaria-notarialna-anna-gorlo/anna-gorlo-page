@@ -6,7 +6,7 @@ const saved: Saved<{
   secondPhone: string
   email: string
   deputy: string
-  address: { street: string; city: string; position: string }
+  address: { street: string; city: string }
 }> = data
 
 type Phone = { label: string; href: string }
@@ -16,11 +16,6 @@ function phone(number: string | null | undefined): Phone | null {
   const digits = label.replace(/[^\d+]/g, '').replace(/^00/, '+')
   if (!digits) return null
   return { label, href: `tel:${digits.startsWith('+') ? digits : `+48${digits}`}` }
-}
-
-function coordinates(position: string | null | undefined): { lat: number; lng: number } | null {
-  const [lat, lng] = (position ?? '').split(',').map((part) => Number.parseFloat(part))
-  return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null
 }
 
 const street = line(saved?.address?.street)
@@ -40,7 +35,8 @@ export const office = {
   secondPhone: phone(saved?.phone) && phone(saved?.secondPhone),
   email: (saved?.email ?? '').trim(),
   chamber: 'Izba Notarialna w\u00a0Białymstoku',
-  coordinates: coordinates(saved?.address?.position),
+  /** The map is a drawing of one place (components/mapShapes.ts), so it disappears when the address changes. */
+  onMap: /^ul\.\sNadjeziorna\s23\b/.test(street),
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=' +
     // Without the number of the unit, which Google Maps does not know.

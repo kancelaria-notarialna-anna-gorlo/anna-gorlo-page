@@ -47,6 +47,7 @@ export const pageMeta: Record<PageKey, { title: string | null; description: stri
   },
 }
 
+/** The main menu. The news page joins it only when there is an announcement (see lib/useNavigation.ts). */
 export const navigation = [
   { to: paths.home, label: 'Kancelaria' },
   { to: paths.services, label: 'Czynności notarialne' },

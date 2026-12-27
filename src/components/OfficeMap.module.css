@@ -1,38 +1,144 @@
 .map {
-  height: clamp(22rem, 45vw, 32rem);
-  background: var(--tint);
+  --map-ground: #eef1f5;
+  --map-water: #b7c9df;
+  --map-green: #dbe6da;
+  --map-building: #cdd5e1;
+  --map-road: #ffffff;
+  --map-label: #45526b;
+  --map-lake: #3d5a86;
+  --map-office: var(--walnut);
+
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: inherit;
+  background: var(--map-ground);
 }
 
-.map iframe {
+:global(.on-navy) .map,
+:global([data-theme='dark']) .map {
+  --map-ground: #1c2f55;
+  --map-water: #0c1a35;
+  --map-green: #1d3a55;
+  --map-building: #2c426f;
+  --map-road: #405684;
+  --map-label: #dbe3f1;
+  --map-lake: #8ea6cd;
+  --map-office: var(--brass-light);
+}
+
+.map svg {
   display: block;
+}
+
+.map > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
 }
 
-.prompt {
-  display: grid;
-  height: 100%;
-  align-content: center;
-  justify-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  text-align: center;
+/* Zooms in on the office where the map is small, so the names stay readable. */
+.drawing {
+  transform-origin: 700px 500px;
 }
 
-.prompt p {
-  margin: 0;
-  color: var(--ink-soft);
+
+.water {
+  fill: var(--map-water);
 }
 
-.prompt .address {
-  margin-bottom: 0.5rem;
-  color: var(--ink);
+.green {
+  fill: var(--map-green);
+}
+
+.buildings {
+  fill: var(--map-building);
+}
+
+.office {
+  fill: var(--map-office);
+}
+
+.roads {
+  fill: none;
+  stroke: var(--map-road);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.street {
+  fill: var(--map-label);
+  font-size: 26px;
+  font-weight: 550;
+  paint-order: stroke;
+  stroke: var(--map-road);
+  stroke-linejoin: round;
+  stroke-width: 9px;
+}
+
+.lake {
+  fill: var(--map-lake);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  line-height: 1.35;
+  font-size: 50px;
+  font-weight: 500;
 }
 
-:global([data-theme='dark']) .map iframe {
-  filter: invert(0.92) hue-rotate(180deg) saturate(0.7);
+@container (max-width: 760px) {
+  .drawing {
+    transform: scale(1.3);
+  }
+
+  .lake {
+    font-size: 36px;
+    translate: 105px 30px;
+  }
+}
+
+@container (max-width: 520px) {
+  .drawing {
+    transform: scale(1.5);
+  }
+}
+
+/* The seal stands on the entrance like a pin. */
+.pin {
+  position: absolute;
+  bottom: calc(50% + 0.9rem);
+  left: 50%;
+  width: 5.25rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: #fff;
+  translate: -50%;
+  filter: drop-shadow(0 6px 12px rgb(12 26 53 / 0.35));
+}
+
+.pin::after {
+  position: absolute;
+  z-index: -1;
+  top: calc(100% - 0.7rem);
+  left: 50%;
+  width: 1.1rem;
+  height: 1.5rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: '';
+  translate: -50%;
+}
+
+.source {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.6rem;
+  background: var(--map-ground);
+  color: var(--map-label);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.source:hover {
+  text-decoration: underline;
 }

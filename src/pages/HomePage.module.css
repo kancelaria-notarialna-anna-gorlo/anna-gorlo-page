@@ -1,62 +1,80 @@
 /* The navy column starts where the page content starts and the photo fills the rest of the screen. */
 .hero {
   container-type: inline-size;
-  position: relative;
   display: flex;
-  height: clamp(35rem, calc(100svh - var(--header-height) - 9rem), 57.5rem);
+  height: clamp(37rem, calc(100svh - var(--header-height) - 3.5rem), 58rem);
 }
 
 .column {
   --edge: max(var(--gutter), calc((100cqi - var(--content)) / 2));
+  --seal: 13.5rem;
 
   position: relative;
   z-index: 1;
   display: flex;
   flex: none;
   flex-direction: column;
-  justify-content: center;
-  width: calc(var(--edge) + clamp(24rem, 32cqi, 29.5rem));
-  padding: 2.5rem 5.25rem 3.5rem var(--edge);
+  gap: 1.75rem;
+  width: calc(var(--edge) + clamp(27rem, 38cqi, 36rem));
+  padding: 2.5rem 3rem 2.5rem var(--edge);
+}
+
+.intro {
+  margin-block: auto;
 }
 
 .column h1 {
-  font-size: clamp(2.3rem, 1.2rem + 2.2cqi, 3.3rem);
-  letter-spacing: -0.015em;
+  font-size: clamp(3.1rem, 1rem + 5cqi, 5.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.notary {
-  margin: 0.6rem 0 0;
+.column h1 span {
+  display: block;
   color: var(--brass-light);
-  font-family: var(--font-display);
-  font-size: 1.375rem;
   font-weight: 500;
-  line-height: 1.3;
 }
 
 .lead {
-  margin: 1.1rem 0 0;
+  max-width: 34ch;
+  margin: 1.75rem 0 0;
   color: var(--panel-ink-soft);
+  font-size: 1.1875rem;
+  line-height: 1.55;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 2rem;
 }
 
-.column .actions {
-  flex-direction: column;
-  align-items: flex-start;
+/* Leaves room for the seal, which hangs over the edge of the photo. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin: 0 calc(var(--seal) / 2 - 2.25rem) 0 0;
 }
 
-/* Lies on the edge of the photo. The white disc keeps the seal readable on both sides. */
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--panel-ink-soft);
+}
+
+/* The white disc keeps the seal readable both on the navy and on the photo. */
 .seal {
   position: absolute;
-  right: -5rem;
-  bottom: 2.75rem;
-  width: 12rem;
-  padding: 0.55rem;
+  right: calc(var(--seal) / -2);
+  bottom: 2.5rem;
+  width: var(--seal);
+  padding: 0.6rem;
   border-radius: 50%;
   background: #fff;
 }
@@ -67,274 +85,198 @@
 }
 
 .photo img {
-  /* Which part of a tall photo stays visible. */
-  object-position: 50% 58%;
+  /* Which part of a tall photo stays visible: the eagle on the wall and the desk. */
+  object-position: 50% 62%;
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-  margin: 0;
-  padding-top: 2.25rem;
-}
-
-.facts dt {
-  font-weight: 600;
-}
-
-.facts dd {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-.facts a {
-  color: inherit;
-}
-
-.facts a:hover {
-  color: var(--ink);
-}
-
-.servicesHeader {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
-  gap: 1.25rem 2rem;
-  align-items: end;
-}
-
-.services {
-  margin: 2.25rem 0 0;
-  padding: 0;
-  border-top: 2px solid var(--ink);
-  list-style: none;
-}
-
-.services a {
-  display: grid;
-  grid-template-columns: minmax(16rem, 5fr) 7fr auto;
-  gap: 0.5rem 2.5rem;
-  align-items: baseline;
-  padding-block: 1.6rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.services h3 {
-  font-size: 1.5rem;
-}
-
-.services p {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-.services svg {
-  align-self: center;
-  color: var(--brand);
-  transition: translate 0.3s var(--ease-out);
-}
-
-.services a:hover h3 {
-  color: var(--brand);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-}
-
-.services a:hover svg {
-  translate: 0.4rem 0;
-}
-
-.visit {
+.matters {
   background: var(--tint);
 }
 
-.steps {
+.visit {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem 3rem;
-  margin: 2.75rem 0 0;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.reminder {
+  max-width: 26rem;
+  margin: 1.75rem 0 0;
+  padding: 1.15rem 1.35rem;
+  background: var(--highlight);
+  font-weight: 500;
+}
+
+/* Numbered like the paragraphs of a notarial deed. */
+.steps {
+  margin: 0;
   padding: 0;
+  border-top: 2px solid var(--ink);
   counter-reset: step;
   list-style: none;
 }
 
 .steps li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--line);
   counter-increment: step;
 }
 
 .steps li::before {
-  display: block;
-  margin-bottom: 0.875rem;
-  color: var(--brand);
+  grid-row: 1 / 9;
+  color: var(--accent);
   font-family: var(--font-display);
-  font-size: 3.4rem;
+  font-size: 2.25rem;
   font-weight: 500;
-  line-height: 1;
-  content: counter(step);
+  line-height: 0.95;
+  content: '§\00a0' counter(step);
 }
 
 .steps h3 {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
 }
 
 .steps p {
-  margin: 0.6rem 0 0;
+  max-width: 58ch;
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
 }
 
-.reminder {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 3.25rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--line-strong);
-}
-
-.reminder p {
-  max-width: 62ch;
-  margin: 0;
-  font-weight: 500;
+/* The hero the other way round: the photo on the left, the text on the right. */
+.about {
+  container-type: inline-size;
 }
 
 .about[data-photo] {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 3rem clamp(2.5rem, 7vw, 6.5rem);
-  align-items: center;
+  display: flex;
+  align-items: stretch;
+  background: var(--tint);
 }
 
 .aboutPhoto {
+  flex: none;
+  width: 44cqi;
   height: auto;
-  aspect-ratio: 4 / 5;
+  min-height: 38rem;
+  max-height: 52rem;
+  object-position: 50% 30%;
+}
+
+.aboutText {
+  align-self: center;
+  max-width: 44rem;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(3rem, 6vw, 5rem) clamp(2.5rem, 6vw, 5.5rem);
 }
 
 .about p {
-  max-width: 64ch;
+  max-width: 58ch;
   margin: 1.1rem 0 0;
   color: var(--ink-soft);
 }
 
+.about strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .about .aboutLead {
-  margin-top: 1.6rem;
+  margin-top: 1.5rem;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
-.people {
-  margin: 2.5rem 0 0;
-  border-top: 2px solid var(--ink);
-}
-
-.people div {
-  padding-block: 0.9rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.people dt {
-  color: var(--ink-soft);
-}
-
-.people dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.contact {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 3rem clamp(2.5rem, 8vw, 8rem);
+.chamber {
+  display: flex;
   align-items: center;
+  gap: 1.1rem;
+  margin-top: 2.5rem;
 }
 
-.contactSeal {
-  width: clamp(13rem, 26vw, 22rem);
-}
+/* Small laptops: a smaller seal leaves room for the buttons. */
+@media (max-width: 1100px), (max-height: 860px) {
+  .column {
+    --seal: 10rem;
+  }
 
-.address {
-  margin: 1.25rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1rem + 1vw, 1.65rem);
-  font-weight: 500;
-  line-height: 1.45;
+  .column .actions > * {
+    padding-inline: 1.1rem;
+  }
 }
 
 @media (max-width: 860px) {
   .hero {
-    display: block;
+    display: flex;
+    flex-direction: column-reverse;
     height: auto;
   }
 
   .photo {
-    height: 56svh;
-    min-height: 20rem;
-  }
-
-  .hero {
-    display: flex;
-    flex-direction: column-reverse;
+    flex: none;
+    height: 35svh;
+    min-height: 16rem;
   }
 
   .column {
     width: auto;
-    padding: 0 var(--gutter) 2.25rem;
+    padding: 2.25rem var(--gutter);
+  }
+
+  .column h1 {
+    font-size: clamp(2.6rem, 13cqi, 4.5rem);
+  }
+
+  .lead {
+    margin-top: 1.1rem;
+    font-size: 1.0625rem;
+  }
+
+  .actions {
+    margin-top: 1.5rem;
+  }
+
+  .facts {
+    gap: 1rem 2.5rem;
+    margin: 0;
   }
 
   .seal {
-    position: relative;
-    right: auto;
+    top: -5.75rem;
+    right: var(--gutter);
     bottom: auto;
-    order: -1;
-    width: 9.25rem;
-    margin: -4.625rem 0 1.25rem;
+    width: 7.5rem;
+    padding: 0.35rem;
   }
 
-  .column .actions {
-    flex-direction: row;
-    align-items: stretch;
-  }
-
-  .servicesHeader,
-  .steps,
-  .about[data-photo],
-  .contact {
+  .visit {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .services a {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .steps li {
+    grid-template-columns: 4rem minmax(0, 1fr);
   }
 
-  .services p {
-    grid-row: 2;
+  .steps li::before {
+    font-size: 1.875rem;
   }
 
-  .services svg {
-    grid-row: 1 / 3;
-    grid-column: 2;
+  .about[data-photo] {
+    display: block;
   }
 
   .aboutPhoto {
-    max-width: 26rem;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1;
   }
-}
 
-@media (max-width: 720px) {
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.1rem;
+  .aboutText {
+    padding-left: var(--gutter);
   }
 }
 

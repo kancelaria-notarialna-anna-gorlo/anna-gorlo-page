@@ -15,7 +15,7 @@ Website built with React, Vite and TypeScript. The design follows the
 The content lives in `src/content/`, in JSON files that the forms of Pages CMS save. The `.ts` file with
 the same name tidies the saved text for the pages. Search picks up changes automatically.
 
-- `office.json`: phone numbers, e-mail, deputy, address and map position
+- `office.json`: phone numbers, e-mail, deputy and address
 - `opening-hours.json`: opening hours for Monday to Friday, days with different hours, and a note
 - `announcements/`: announcements (Aktualności), one file each
 - `services.json`: notarial acts (Czynności notarialne)
@@ -34,6 +34,13 @@ Only in code: names and the notary's chamber (`office.ts`), page titles and desc
 the scale. It moves only while the pointer is over the logo, or over the link around it. It stands still on
 touch screens and when the visitor's system asks for reduced motion.
 
+## The map
+
+`src/components/OfficeMap.tsx` shows a drawing made from OpenStreetMap data (`mapShapes.ts`): 1400 × 1000 m with
+ul. Nadjeziorna 23 in the center. It is part of the site, so no visitor data goes to a map service. The note
+"© autorzy OpenStreetMap" is required by the license of the data. A new address needs a new drawing; until then
+the map stays hidden (`onMap` in `office.ts`).
+
 ## Editing in Pages CMS
 
 `.pages.yml` describes the forms at https://app.pagescms.org. Every save is a commit to `main`, so it is
@@ -49,7 +56,7 @@ live after about a minute. Run `git pull` before working locally to get these co
 
 An announcement is shown from its "Pokaż od" day until the end of its "Pokaż do" day, in Polish time.
 Without a "Pokaż do" day it is shown for 3 months. The home page shows the newest one in a strip under
-the photo, and the Aktualności page shows them all.
+the photo, and the Aktualności page shows them all. The menu leads there only while there is an announcement.
 
 ## Hosting
 

@@ -1,5 +1,5 @@
 import { entries, idMaker, line, lines, type Saved } from '../lib/saved.ts'
-import { documentsLink } from './documents.ts'
+import { documentsFor } from './documents.ts'
 import data from './services.json' with { type: 'json' }
 
 const saved: Saved<{
@@ -16,8 +16,8 @@ export type Service = {
   text: string[]
   /** Extra words people may type in the search. */
   keywords: string
-  /** Address of the matching list of documents. */
-  documentsLink: string | null
+  /** What to bring for this matter. */
+  documents: string[]
 }
 
 export type ServiceGroup = {
@@ -41,7 +41,7 @@ export const serviceGroups: ServiceGroup[] = entries(saved?.groups)
         title: line(service.title),
         text: lines(service.text),
         keywords: service.keywords ?? '',
-        documentsLink: documentsLink(service.documents),
+        documents: documentsFor(service.documents),
       }))
       .filter((service) => service.title)
       .map((service) => ({ ...service, id: linkId(service.title) })),

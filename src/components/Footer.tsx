@@ -1,6 +1,7 @@
+import { useLocation } from 'react-router'
 import { office } from '../content/office.ts'
-import { navigation, paths } from '../content/pages.ts'
-import { useTheme } from '../lib/theme.ts'
+import { paths } from '../content/pages.ts'
+import { useNavigation } from '../lib/useNavigation.ts'
 import { AppLink } from './AppLink.tsx'
 import styles from './Footer.module.css'
 import { Seal } from './Seal.tsx'
@@ -8,34 +9,32 @@ import { Seal } from './Seal.tsx'
 const year = new Date().getFullYear()
 
 export function Footer() {
-  const theme = useTheme()
+  const { pathname } = useLocation()
+  const navigation = useNavigation()
+  // These pages already have the contact details in large type.
+  const showContact = pathname !== paths.home && pathname !== paths.contact
 
   return (
-    <footer className={styles.footer}>
-      <div className={`container ${styles.grid}`}>
+    <footer className={`on-navy ${styles.footer}`}>
+      <div className={`container ${styles.top}`}>
         <div className={styles.brand}>
-          <Seal small inverted={theme === 'dark'} className={styles.mark} />
+          <Seal small inverted className={styles.mark} />
           <p>
             <strong>{office.officeName}</strong>
             {office.notaryTitle} {office.notary}
           </p>
         </div>
-        <address>
-          {office.street}
-          <br />
-          {office.city}
-        </address>
-        <p>
-          <a href={office.phone.href}>{office.phone.label}</a>
-          <br />
-          {office.secondPhone && (
-            <>
-              <a href={office.secondPhone.href}>{office.secondPhone.label}</a>
-              <br />
-            </>
-          )}
-          <a href={`mailto:${office.email}`}>{office.email}</a>
-        </p>
+        {showContact && (
+          <address>
+            <a className={styles.phone} href={office.phone.href}>
+              {office.phone.label}
+            </a>
+            <a href={`mailto:${office.email}`}>{office.email}</a>
+            <span>
+              {office.street}, {office.city}
+            </span>
+          </address>
+        )}
         <nav aria-label="Menu w stopce">
           {navigation.map(({ to, label }) => (
             <AppLink key={to} to={to}>

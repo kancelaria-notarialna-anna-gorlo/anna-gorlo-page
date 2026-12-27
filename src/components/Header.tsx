@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { office } from '../content/office.ts'
-import { navigation, paths } from '../content/pages.ts'
+import { paths } from '../content/pages.ts'
 import { useTheme } from '../lib/theme.ts'
+import { useNavigation } from '../lib/useNavigation.ts'
 import { AppLink } from './AppLink.tsx'
-import { ChamberLogo } from './ChamberLogo.tsx'
 import styles from './Header.module.css'
 import { Icon } from './Icon.tsx'
 import { Seal } from './Seal.tsx'
@@ -16,6 +16,7 @@ type Panel = 'menu' | 'search'
 export function Header() {
   const { pathname } = useLocation()
   const theme = useTheme()
+  const navigation = useNavigation()
   const [open, setOpen] = useState<Panel | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLButtonElement>(null)
@@ -52,10 +53,6 @@ export function Header() {
           </span>
         </AppLink>
 
-        <div className={styles.chamber}>
-          <ChamberLogo />
-        </div>
-
         <nav className={styles.nav} aria-label="Menu główne">
           {navigation.map(({ to, label }) => (
             <NavLink key={to} to={to} end viewTransition={to !== pathname} onClick={close}>
@@ -63,6 +60,11 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
+
+        <a className={styles.phone} href={office.phone.href}>
+          <Icon name="phone" />
+          {office.phone.label}
+        </a>
 
         <div className={styles.tools}>
           <button

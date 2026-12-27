@@ -1,0 +1,104 @@
+/* The details keep to the page's left edge and the map runs to the edge of the screen, like the photo in the hero. */
+.section {
+  container-type: inline-size;
+  display: flex;
+  min-height: 38rem;
+}
+
+.details {
+  --edge: max(var(--gutter), calc((100cqi - var(--content)) / 2));
+
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: calc(var(--edge) + clamp(23rem, 36cqi, 32rem));
+  padding: clamp(3rem, 6vw, 5rem) 3rem clamp(3rem, 6vw, 5rem) var(--edge);
+}
+
+.phones {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0;
+}
+
+.phones a {
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.4rem + 2.7cqi, 3.9rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phones a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.phones a + a {
+  font-size: clamp(1.6rem, 1.1rem + 1.5cqi, 2.4rem);
+}
+
+.email {
+  margin-top: 0.9rem;
+  color: inherit;
+  font-size: 1.25rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin: 2.25rem 0 0;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+:global(.on-navy) .facts dd {
+  color: var(--panel-ink-soft);
+}
+
+.directions {
+  max-width: 44ch;
+  margin: 1.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+.route {
+  margin-top: 2.25rem;
+}
+
+.map {
+  flex: 1;
+  min-width: 0;
+  min-height: inherit;
+}
+
+@media (max-width: 860px) {
+  .section {
+    display: block;
+    min-height: 0;
+  }
+
+  .details {
+    width: auto;
+    padding-right: var(--gutter);
+  }
+
+  /* "Zobacz dojazd" also keeps the route button above the map in view. */
+  .map {
+    height: 25rem;
+    scroll-margin-top: 8rem;
+  }
+}

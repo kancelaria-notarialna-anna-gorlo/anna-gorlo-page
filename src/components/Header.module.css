@@ -43,10 +43,24 @@
   line-height: 1.35;
 }
 
-.chamber {
+.phone {
+  display: flex;
   flex: none;
-  padding-left: 1rem;
-  border-left: 1px solid var(--line);
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.5rem;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone:hover {
+  text-decoration: underline;
+}
+
+.phone svg {
+  color: var(--accent);
 }
 
 .nav {
@@ -156,12 +170,23 @@
   font-weight: 700;
 }
 
+/* With an announcement the menu has a fifth item, and the phone number gives way first. */
+.nav:has(> :nth-child(5)) {
+  gap: 1.1rem;
+}
+
+@media (min-width: 1220px) and (max-width: 1399px) {
+  .nav:has(> :nth-child(5)) + .phone {
+    display: none;
+  }
+}
+
 @media (max-width: 1219px) {
   .nav {
     display: none;
   }
 
-  .tools {
+  .phone {
     margin-left: auto;
   }
 
@@ -195,8 +220,12 @@
     font-size: 0.875rem;
   }
 
-  .chamber {
+  .phone {
     display: none;
+  }
+
+  .tools {
+    margin-left: auto;
   }
 
   .tools button {
@@ -219,5 +248,11 @@
 
   .tools button {
     width: 2.25rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .notary {
+    display: none;
   }
 }

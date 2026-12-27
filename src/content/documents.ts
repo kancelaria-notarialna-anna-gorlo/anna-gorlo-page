@@ -1,7 +1,6 @@
 import { entries, idMaker, line, lines, type Saved } from '../lib/saved.ts'
 import always from './documents-always.json' with { type: 'json' }
 import data from './documents.json' with { type: 'json' }
-import { paths } from './pages.ts'
 
 const savedAlways: Saved<{ items: string }> = always
 // `id` ties a list to the entries that link to it, also after its title changes.
@@ -35,8 +34,7 @@ const lists = entries(saved)
 
 export const documentLists: DocumentList[] = lists
 
-/** Address of the list of documents with this saved id, or `null` if the list no longer exists. */
-export function documentsLink(savedId: string | null | undefined): string | null {
-  const list = savedId ? lists.find((item) => item.savedId === savedId) : undefined
-  return list ? `${paths.documents}#${list.id}` : null
+/** The items of the list with this saved id. Empty if there is no such list. */
+export function documentsFor(savedId: string | null | undefined): string[] {
+  return (savedId && lists.find((list) => list.savedId === savedId)?.items) || []
 }

@@ -6,6 +6,8 @@
   --navy-deep: #0c1a35;
   --brass: #a07c45;
   --brass-light: #d9bf94;
+  /* The walnut slats on the wall of the office */
+  --walnut: #85522f;
 
   --bg: #ffffff;
   --surface: #ffffff;
@@ -16,6 +18,7 @@
   --line-strong: #a3aec1;
   --line-field: #7282a0;
   --brand: var(--navy);
+  --accent: var(--walnut);
   --button: var(--navy);
   --button-hover: var(--navy-deep);
   --on-button: #ffffff;
@@ -32,7 +35,7 @@
   --radius: 3px;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --content: 76rem;
-  --section: clamp(4rem, 9vw, 7.5rem);
+  --section: clamp(3.5rem, 7.5vw, 6.5rem);
   --header-height: 5.5rem;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -50,6 +53,7 @@
   --line-strong: #44536f;
   --line-field: #6d7d9a;
   --brand: var(--brass-light);
+  --accent: var(--brass-light);
   --button: var(--brass-light);
   --button-hover: #ead6b3;
   --on-button: var(--navy-deep);
@@ -130,8 +134,19 @@ a {
 }
 
 /* Sections bring their own space, the other pages need some above the footer. */
-main:not(:has(> .section:last-child)) {
+main:not(:has(> :is(.section, .on-navy, [data-flush]):last-child)) {
   padding-bottom: var(--section);
+}
+
+/* Keeps the footer at the bottom of the screen on short pages. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 main:focus {
@@ -317,6 +332,33 @@ main:focus {
 
   to {
     clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+/* "Drukuj listę" on the home page leaves only the sheet with the list. */
+@media print {
+  /* Dark letters on white paper, also when the visitor uses the dark theme. */
+  :root[data-theme='dark'] {
+    color-scheme: light;
+
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --tint: #ffffff;
+    --ink: #1d2740;
+    --ink-soft: #525c6e;
+    --line: #cbd2dd;
+    --line-strong: #a3aec1;
+    --brand: var(--navy);
+    --accent: var(--walnut);
+  }
+
+  :root[data-print='sheet'] :is(header, footer, .skip-link, main > :not(:has([data-sheet]))) {
+    display: none;
+  }
+
+  :root[data-print='sheet'] .section {
+    padding: 0;
+    background: none;
   }
 }
 

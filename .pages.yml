@@ -353,6 +353,7 @@ content:
           maxlength: 80
       - name: address
         label: Adres
+        description: Mapa na stronie jest narysowana dla ul. Nadjeziornej 23. Po zmianie adresu znika i trzeba przygotować nową.
         type: object
         collapsible:
           collapsed: true
@@ -370,14 +371,6 @@ content:
             required: true
             options:
               maxlength: 60
-          - name: position
-            label: Położenie na mapie
-            description: Dwie liczby z Map Google. Trzeba kliknąć tam budynek prawym przyciskiem myszy, a potem kliknąć liczby na górze menu, aby je skopiować.
-            type: string
-            required: true
-            pattern:
-              regex: '^\s*(49|5[0-4])\.\d+\s*,\s*(1[4-9]|2[0-4])\.\d+\s*$'
-              message: Proszę wpisać dwie liczby z kropkami, rozdzielone przecinkiem, na przykład „53.817991, 22.350674”.
 
   - name: texts
     label: Teksty na stronach
@@ -438,8 +431,8 @@ content:
                 options:
                   maxlength: 1500
           - name: reminder
-            label: Przypomnienie pod krokami
-            description: Niewymagane. Pojawia się obok przycisku „Sprawdź potrzebne dokumenty”.
+            label: Przypomnienie przy krokach
+            description: Niewymagane. Pojawia się obok kroków, w wyróżnionej ramce.
             type: text
             options:
               maxlength: 300
