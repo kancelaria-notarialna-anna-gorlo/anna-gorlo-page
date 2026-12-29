@@ -1,15 +1,16 @@
 import { Announcements } from '../components/Announcements.tsx'
 import { AppLink } from '../components/AppLink.tsx'
 import { ChamberLogo } from '../components/ChamberLogo.tsx'
-import { ContactSection } from '../components/ContactSection.tsx'
-import { MatterPicker } from '../components/MatterPicker.tsx'
+import { Icon } from '../components/Icon.tsx'
 import { Missing } from '../components/Missing.tsx'
 import { Photo } from '../components/Photo.tsx'
 import { Seal } from '../components/Seal.tsx'
+import { SearchBox } from '../components/SearchBox.tsx'
 import { office } from '../content/office.ts'
 import { openingHours } from '../content/openingHours.ts'
-import { pageMeta } from '../content/pages.ts'
+import { pageMeta, paths } from '../content/pages.ts'
 import { photos } from '../content/photos.ts'
+import { serviceGroups } from '../content/services.ts'
 import { texts } from '../content/texts.ts'
 import { t } from '../lib/text.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
@@ -31,7 +32,7 @@ export function HomePage() {
               <a className="button" href={office.phone.href}>
                 Zadzwoń: {office.phone.label}
               </a>
-              <AppLink className="button quiet" to="#dojazd">
+              <AppLink className="button quiet" to={`${paths.contact}#dojazd`}>
                 Zobacz dojazd
               </AppLink>
             </div>
@@ -66,13 +67,38 @@ export function HomePage() {
       <Announcements />
 
       <section className={`section ${styles.matters}`}>
-        <div className="container">
-          <MatterPicker />
+        <div className={`container ${styles.halves}`}>
+          <div>
+            <h2>{t('Co chcą Państwo załatwić?')}</h2>
+            <SearchBox label="Szukaj czynności lub dokumentów" placeholder="Szukaj, np. darowizna" />
+            {texts.home.matters.length > 0 && (
+              <div className={styles.common}>
+                <h3>Najczęstsze sprawy</h3>
+                <ul>
+                  {texts.home.matters.map(({ label, to }, index) => (
+                    <li key={index}>
+                      <AppLink to={to}>{label}</AppLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <ul className={styles.groups}>
+            {serviceGroups.map(({ id, title }) => (
+              <li key={id}>
+                <AppLink to={`${paths.services}#${id}`}>
+                  {title}
+                  <Icon name="arrow" size={24} />
+                </AppLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {texts.home.steps.length > 0 && (
-        <section className={`container section ${styles.visit}`}>
+        <section className={`container section ${styles.halves}`}>
           <div>
             <h2>Jak przygotować się do wizyty</h2>
             {texts.home.reminder && <p className={styles.reminder}>{texts.home.reminder}</p>}
@@ -90,7 +116,7 @@ export function HomePage() {
         </section>
       )}
 
-      <section className={styles.about} data-photo={photos.about.file ? '' : undefined}>
+      <section className={styles.about} data-photo={photos.about.file ? '' : undefined} data-flush>
         <Photo photo={photos.about} className={styles.aboutPhoto} sizes="(max-width: 860px) 100vw, 44vw" />
         <div className={styles.aboutText}>
           <h2>{t('O kancelarii')}</h2>
@@ -108,12 +134,6 @@ export function HomePage() {
             <strong>{office.chamber}</strong>
           </div>
         </div>
-      </section>
-
-      <section className="on-navy">
-        <ContactSection>
-          <h2>Zapraszamy do kancelarii</h2>
-        </ContactSection>
       </section>
     </>
   )

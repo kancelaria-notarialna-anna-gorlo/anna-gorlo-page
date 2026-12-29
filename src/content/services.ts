@@ -46,3 +46,10 @@ export const serviceGroups: ServiceGroup[] = entries(saved?.groups)
       .filter((service) => service.title)
       .map((service) => ({ ...service, id: linkId(service.title) })),
   }))
+
+/** The first service with the list of documents that has this saved id. */
+export function serviceWithDocuments(savedId: string | null | undefined): Service | undefined {
+  const items = documentsFor(savedId)
+  // Services with the same list share one array.
+  return serviceGroups.flatMap(({ services }) => services).find(({ documents }) => documents === items)
+}

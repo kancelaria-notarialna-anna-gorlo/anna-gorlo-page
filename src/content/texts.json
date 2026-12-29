@@ -1,6 +1,24 @@
 {
   "home": {
     "lead": "Notariusz zadba o to, by umowy i inne Państwa decyzje majątkowe były bezpieczne i zgodne z prawem.",
+    "matters": [
+      {
+        "label": "Sprzedaż mieszkania, domu lub działki",
+        "documents": "bd5fbaaa-379f-4867-bc64-11de62d8df50"
+      },
+      {
+        "label": "Darowizna",
+        "documents": "7be61ef3-45d9-4250-bdcf-62ca335f5702"
+      },
+      {
+        "label": "Sprawa spadkowa",
+        "documents": "eea78662-4d79-4608-941c-687b605ceaee"
+      },
+      {
+        "label": "Pełnomocnictwo",
+        "documents": "9e11993e-05a5-4805-b273-f9713eae1ef3"
+      }
+    ],
     "aboutLead": "Notariusz jest osobą zaufania publicznego. Dba o to, by czynność była zgodna z prawem, a każda ze stron rozumiała jej skutki.",
     "about": "Udzielimy pomocy i wsparcia w załatwieniu formalności, zadbamy o poufność i bezpieczeństwo transakcji.",
     "steps": [

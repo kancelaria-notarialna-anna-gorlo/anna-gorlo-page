@@ -93,7 +93,74 @@
   background: var(--tint);
 }
 
-.visit {
+.matters h2 {
+  margin-bottom: 1.75rem;
+}
+
+.common {
+  margin-top: 1.75rem;
+}
+
+.common h3 {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+
+.common ul,
+.groups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.common ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.35rem;
+}
+
+.common a {
+  display: block;
+  padding-block: 0.35rem;
+}
+
+.groups {
+  border-top: 2px solid var(--ink);
+}
+
+.groups a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.groups a:hover {
+  color: var(--accent);
+}
+
+.groups svg {
+  flex: none;
+  color: var(--accent);
+  transition: translate 0.35s var(--ease-out);
+}
+
+.groups a:hover svg {
+  translate: 6px 0;
+}
+
+.halves {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem);
@@ -253,7 +320,7 @@
     padding: 0.35rem;
   }
 
-  .visit {
+  .halves {
     grid-template-columns: minmax(0, 1fr);
   }
 

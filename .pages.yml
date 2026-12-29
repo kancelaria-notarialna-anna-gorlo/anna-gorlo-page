@@ -252,7 +252,7 @@ content:
               maxlength: 60
           - name: summary
             label: Krótki opis działu
-            description: Widać go na stronie głównej i pod nazwą działu.
+            description: Widać go pod nazwą działu.
             type: text
             options:
               maxlength: 400
@@ -393,6 +393,29 @@ content:
             required: true
             options:
               maxlength: 250
+          - name: matters
+            label: Najczęstsze sprawy
+            description: Linki pod wyszukiwarką. Każdy otwiera sprawę, przy której jest wybrana lista dokumentów.
+            type: object
+            list:
+              max: 8
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                label: Tekst linku
+                type: string
+                required: true
+                default: Nowy link
+                pattern:
+                  regex: '^(?!Nowy link$)'
+                  message: Proszę wpisać tekst linku.
+                options:
+                  maxlength: 60
+              - name: documents
+                component: documents-link
+                required: true
           - name: aboutLead
             label: '„O kancelarii”: pierwsze zdania większą czcionką'
             type: text

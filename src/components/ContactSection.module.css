@@ -65,10 +65,6 @@
   color: var(--ink-soft);
 }
 
-:global(.on-navy) .facts dd {
-  color: var(--panel-ink-soft);
-}
-
 .directions {
   max-width: 44ch;
   margin: 1.25rem 0 0;
@@ -96,7 +92,7 @@
     padding-right: var(--gutter);
   }
 
-  /* "Zobacz dojazd" also keeps the route button above the map in view. */
+  /* A link to the map also keeps the route button above the map in view. */
   .map {
     height: 25rem;
     scroll-margin-top: 8rem;

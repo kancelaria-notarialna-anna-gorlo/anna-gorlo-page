@@ -335,7 +335,7 @@ main:focus {
   }
 }
 
-/* "Drukuj listę" on the home page leaves only the sheet with the list. */
+/* "Drukuj listę" leaves only the entry with the button (see ServiceEntry.tsx). */
 @media print {
   /* Dark letters on white paper, also when the visitor uses the dark theme. */
   :root[data-theme='dark'] {
@@ -352,13 +352,35 @@ main:focus {
     --accent: var(--walnut);
   }
 
-  :root[data-print='sheet'] :is(header, footer, .skip-link, main > :not(:has([data-sheet]))) {
+  :root:has([data-sheet]) body :not([data-sheet], [data-sheet] *, :has([data-sheet])) {
     display: none;
   }
 
-  :root[data-print='sheet'] .section {
-    padding: 0;
-    background: none;
+  :root:has([data-sheet]) .with-side-nav {
+    display: block;
+    width: auto;
+  }
+
+  /* A sheet of a notarial deed, sewn together with a cord along the left edge. */
+  [data-sheet] {
+    position: relative;
+    padding-left: 2.5rem;
+    border: 0;
+  }
+
+  [data-sheet]::before {
+    position: absolute;
+    inset: 0 auto 0 0.5rem;
+    width: 3px;
+    background: repeating-linear-gradient(var(--accent) 0 34px, transparent 34px 46px);
+    content: '';
+    print-color-adjust: exact;
+  }
+
+  :root [data-sheet] summary h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.15;
   }
 }
 

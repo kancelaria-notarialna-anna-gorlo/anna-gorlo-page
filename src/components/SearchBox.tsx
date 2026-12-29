@@ -10,8 +10,6 @@ type SearchBoxProps = {
   label: string
   placeholder: string
   onNavigate?: () => void
-  /** Gets the address of the chosen result. Returns true if it has shown the result itself. */
-  onPick?: (to: string) => boolean
 }
 
 function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
@@ -28,7 +26,7 @@ function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
   })
 }
 
-export function SearchBox({ label, placeholder, onNavigate, onPick }: SearchBoxProps) {
+export function SearchBox({ label, placeholder, onNavigate }: SearchBoxProps) {
   const id = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
@@ -45,7 +43,6 @@ export function SearchBox({ label, placeholder, onNavigate, onPick }: SearchBoxP
     setOpen(false)
     setQuery('')
     inputRef.current?.blur()
-    if (onPick?.(to)) return
     onNavigate?.()
     void navigate(to, { viewTransition: to.split('#')[0] !== pathname })
   }

@@ -1,9 +1,12 @@
 import { entries, line, lines, type Saved } from '../lib/saved.ts'
+import { paths } from './pages.ts'
+import { serviceWithDocuments } from './services.ts'
 import data from './texts.json' with { type: 'json' }
 
 const saved: Saved<{
   home: {
     lead: string
+    matters: { label: string; documents: string }[]
     aboutLead: string
     about: string
     steps: { title: string; text: string }[]
@@ -19,6 +22,13 @@ const saved: Saved<{
 export const texts = {
   home: {
     lead: line(saved?.home?.lead),
+    /** The most common matters. Each opens the first service with the chosen list of documents. */
+    matters: entries(saved?.home?.matters)
+      .map(({ label, documents }) => {
+        const service = serviceWithDocuments(documents)
+        return { label: line(label), to: service ? `${paths.services}#${service.id}` : paths.services }
+      })
+      .filter(({ label }) => label),
     aboutLead: line(saved?.home?.aboutLead),
     about: lines(saved?.home?.about),
     steps: entries(saved?.home?.steps)

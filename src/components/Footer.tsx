@@ -11,8 +11,8 @@ const year = new Date().getFullYear()
 export function Footer() {
   const { pathname } = useLocation()
   const navigation = useNavigation()
-  // These pages already have the contact details in large type.
-  const showContact = pathname !== paths.home && pathname !== paths.contact
+  // The contact page already has these details in large type.
+  const showContact = pathname !== paths.contact
 
   return (
     <footer className={`on-navy ${styles.footer}`}>
