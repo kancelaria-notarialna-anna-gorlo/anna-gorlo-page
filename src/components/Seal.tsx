@@ -6,8 +6,8 @@ import { useScaleMotion } from './useScaleMotion.ts'
 type SealProps = {
   /** The simplified version without lettering, for small sizes. */
   small?: boolean
-  /** White with a navy drawing, for navy backgrounds. */
-  inverted?: boolean
+  /** White with a navy drawing, for navy backgrounds. With "in-dark" only in the dark theme. */
+  inverted?: boolean | 'in-dark'
   className?: string
 }
 
@@ -35,7 +35,7 @@ export function Seal({ small = false, inverted = false, className = '' }: SealPr
   return (
     <svg
       ref={ref}
-      className={`${styles.seal} ${inverted ? styles.inverted : ''} ${className}`}
+      className={`${styles.seal} ${inverted === 'in-dark' ? styles.invertedInDark : inverted ? styles.inverted : ''} ${className}`}
       viewBox="0 0 200 200"
       aria-hidden="true"
     >

@@ -39,11 +39,13 @@
   height: 100%;
 }
 
+/* The drawing (MapDrawing.tsx). Its styles are here because they must load with the page: the build saves
+   the drawing in the HTML, so it shows before its own script has loaded. */
+
 /* Zooms in on the office where the map is small, so the names stay readable. */
 .drawing {
   transform-origin: 700px 500px;
 }
-
 
 .water {
   fill: var(--map-water);

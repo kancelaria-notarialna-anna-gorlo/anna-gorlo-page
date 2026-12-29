@@ -2,6 +2,8 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
+    <!-- Google does not show SVG icons, so it gets the same logo as a PNG. Browsers use the SVG. -->
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon.png" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
@@ -18,11 +20,24 @@
           theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         }
         document.documentElement.dataset.theme = theme
+
+        // Hides announcements that have changed since the page was built. See src/lib/useAnnouncements.ts.
+        const { newsUntil } = document.documentElement.dataset
+        const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' })
+        if (newsUntil && today >= newsUntil) document.documentElement.dataset.oldNews = ''
       })()
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Opens the entry from the address before the first paint, so it does not slide open and push the
+      // page away. See src/components/RouteEffects.tsx.
+      ;(() => {
+        const entry = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+        if (entry?.tagName === 'DETAILS') entry.open = true
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,16 +1,16 @@
 import { useLocation } from 'react-router'
 import { office } from '../content/office.ts'
 import { paths } from '../content/pages.ts'
+import { useToday } from '../lib/useToday.ts'
 import { useNavigation } from '../lib/useNavigation.ts'
 import { AppLink } from './AppLink.tsx'
 import styles from './Footer.module.css'
 import { Seal } from './Seal.tsx'
 
-const year = new Date().getFullYear()
-
 export function Footer() {
   const { pathname } = useLocation()
   const navigation = useNavigation()
+  const year = useToday().slice(0, 4)
   // The contact page already has these details in large type.
   const showContact = pathname !== paths.contact
 

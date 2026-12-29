@@ -13,7 +13,7 @@ export const paths = {
 
 export type PageKey = keyof typeof paths
 
-/** Browser tab titles and descriptions shown in search results. */
+/** Browser tab titles and descriptions shown in search results. The home page has its own title below. */
 export const pageMeta: Record<PageKey, { title: string | null; description: string }> = {
   home: {
     title: null,
@@ -45,6 +45,14 @@ export const pageMeta: Record<PageKey, { title: string | null; description: stri
     description:
       'Jakie dane osobowe przetwarza Kancelaria Notarialna w Ełku, w jakim celu i jak długo, oraz jakie prawa przysługują klientom.',
   },
+}
+
+/** People search for "notariusz", so the title of the home page starts with it. */
+const homeTitle = `Notariusz ${office.notary} – Kancelaria Notarialna w Ełku`
+
+/** The whole title of a page, as in the browser tab. */
+export function fullTitle(title: string | null): string {
+  return title ? `${title} | ${office.name}` : homeTitle
 }
 
 /** The main menu. The news page joins it only when there is an announcement (see lib/useNavigation.ts). */

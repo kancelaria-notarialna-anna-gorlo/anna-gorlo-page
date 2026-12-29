@@ -13,7 +13,7 @@ export function Announcements() {
   if (!latest) return null
 
   return (
-    <section className={styles.announcements} aria-label="Aktualności">
+    <section className={styles.announcements} aria-label="Aktualności" data-news>
       <div className="container">
         <h2>{latest.title}</h2>
         {latest.intro && <p>{latest.intro}</p>}

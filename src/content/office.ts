@@ -21,6 +21,9 @@ function phone(number: string | null | undefined): Phone | null {
 const street = line(saved?.address?.street)
 const city = line(saved?.address?.city)
 
+/** The map is a drawing of one place (components/mapShapes.ts), so it disappears when the address changes. */
+const onMap = /^ul\.\sNadjeziorna\s23\b/.test(street)
+
 export const office = {
   name: 'Kancelaria Notarialna w\u00a0Ełku, notariusz Anna\u00a0Gorlo',
   officeName: 'Kancelaria Notarialna w\u00a0Ełku',
@@ -35,8 +38,9 @@ export const office = {
   secondPhone: phone(saved?.phone) && phone(saved?.secondPhone),
   email: (saved?.email ?? '').trim(),
   chamber: 'Izba Notarialna w\u00a0Białymstoku',
-  /** The map is a drawing of one place (components/mapShapes.ts), so it disappears when the address changes. */
-  onMap: /^ul\.\sNadjeziorna\s23\b/.test(street),
+  onMap,
+  /** The center of the drawing. Search engines read it (see structuredData.ts). */
+  coordinates: onMap ? { lat: 53.817991, lng: 22.350674 } : null,
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=' +
     // Without the number of the unit, which Google Maps does not know.

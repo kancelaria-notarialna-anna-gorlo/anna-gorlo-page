@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { office } from '../content/office.ts'
 import { paths } from '../content/pages.ts'
-import { useTheme } from '../lib/theme.ts'
 import { useNavigation } from '../lib/useNavigation.ts'
 import { AppLink } from './AppLink.tsx'
 import styles from './Header.module.css'
@@ -15,7 +14,6 @@ type Panel = 'menu' | 'search'
 
 export function Header() {
   const { pathname } = useLocation()
-  const theme = useTheme()
   const navigation = useNavigation()
   const [open, setOpen] = useState<Panel | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -44,7 +42,7 @@ export function Header() {
     <header className={styles.header}>
       <div className={`container ${styles.bar}`}>
         <AppLink to={paths.home} className={styles.brand} aria-label={`${office.name}, strona główna`} onClick={close}>
-          <Seal small inverted={theme === 'dark'} className={styles.mark} />
+          <Seal small inverted="in-dark" className={styles.mark} />
           <span>
             <b>{office.officeName}</b>
             <span className={styles.notary}>

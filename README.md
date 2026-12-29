@@ -36,7 +36,7 @@ touch screens and when the visitor's system asks for reduced motion.
 
 ## The map
 
-`src/components/OfficeMap.tsx` shows a drawing made from OpenStreetMap data (`mapShapes.ts`): 1400 × 1000 m with
+`src/components/MapDrawing.tsx` shows a drawing made from OpenStreetMap data (`mapShapes.ts`): 1400 × 1000 m with
 ul. Nadjeziorna 23 in the center. It is part of the site, so no visitor data goes to a map service. The note
 "© autorzy OpenStreetMap" is required by the license of the data. A new address needs a new drawing; until then
 the map stays hidden (`onMap` in `office.ts`).
@@ -64,10 +64,37 @@ Every push to `main` builds the site and publishes it on GitHub Pages (`.github/
 In the repository, set Settings > Pages > Source to "GitHub Actions". The workflow finds out by itself
 whether the site is served from a folder of github.io or from its own domain.
 
+## Pages without JavaScript
+
+The build saves the whole text of each page in its HTML file, so it is also there for readers that do not
+run JavaScript, and it shows sooner on slow connections. `npm run build` makes the site twice: first a copy
+that runs in Node (`src/prerender.tsx`), then the website, for which `staticPages.ts` writes the pages with
+that copy. In the browser `src/main.tsx` takes over the saved page.
+
+The first render in the browser must match the saved page. For things that depend on the visitor or the day:
+
+- Today's date comes from `useToday`, which starts with the day of the build.
+- The page is saved in the light theme. What differs in the dark one is chosen in the stylesheets.
+- The scripts in `index.html` run before the page shows. They set the theme, hide announcements that have
+  changed since the build, and open the entry from the address.
+
+Without JavaScript the announcements are those from the day of the last build.
+
+## Data for search engines
+
+The home page and the contact page also describe the office in a form that search engines read: address, main
+phone number, e-mail, map position and opening hours. `src/content/structuredData.ts` makes it from the same files
+as the pages, so changes in Pages CMS appear there too. Days whose hours are not times are left out. The position
+is in `src/content/office.ts` and disappears together with the map when the address changes.
+
+The same file gives Google the name of the site, which it shows above the title of a result (`siteData`). The
+titles are in `src/content/pages.ts`. Next to the name Google shows `public/favicon.png`, a copy of `favicon.svg`,
+which browsers use. After changing the SVG, make the PNG again (192 × 192 pixels).
+
 ## Making the site visible in Google
 
 The site currently asks search engines not to list it. Once the content is complete:
 
-1. In `src/content/site.ts` set `url` to the final address and `visibleInSearchEngines` to `true`.
+1. In `src/content/site.ts` set `visibleInSearchEngines` to `true`.
 2. Commit and push. The build then drops the `noindex` tag and adds `sitemap.xml` and `robots.txt`.
 3. In Google Search Console, submit the sitemap and request indexing of the home page.

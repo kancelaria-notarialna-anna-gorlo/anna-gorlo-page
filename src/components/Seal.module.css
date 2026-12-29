@@ -7,7 +7,8 @@
   aspect-ratio: 1;
 }
 
-.inverted {
+.inverted,
+:root[data-theme='dark'] .invertedInDark {
   --seal-ground: #fff;
   --seal-drawing: var(--navy);
 }

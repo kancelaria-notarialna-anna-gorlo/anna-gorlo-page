@@ -1,10 +1,9 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { office } from '../content/office.ts'
 import { hoursNote, openingHours } from '../content/openingHours.ts'
 import styles from './ContactSection.module.css'
 import { Missing } from './Missing.tsx'
-
-const OfficeMap = lazy(() => import('./OfficeMap.tsx'))
+import { OfficeMap } from './OfficeMap.tsx'
 
 type ContactSectionProps = {
   /** What stands above the phone number. */
@@ -59,9 +58,7 @@ export function ContactSection({ children, directions = [], className = '' }: Co
       </div>
       {office.onMap && (
         <div id="dojazd" className={styles.map}>
-          <Suspense>
-            <OfficeMap />
-          </Suspense>
+          <OfficeMap />
         </div>
       )}
     </div>
